@@ -1,0 +1,51 @@
+package com.nt.contoller;
+
+
+
+import com.nt.controller.model.Employee;
+import com.exmple.employee.repository.EmployeeRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class EmployeeService {
+
+    private final EmployeeRepository repository;
+
+    public EmployeeService(EmployeeRepository repository) {
+        this.repository = repository;
+    }
+
+    // Create Employee
+    public Employee createEmployee(Employee employee) {
+        return repository.save(employee);
+    }
+
+    // Get All Employees
+    public List<Employee> getAllEmployees() {
+        return repository.findAll();
+    }
+
+    // Get Employee by ID
+    public Employee getEmployeeById(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Employee not found"));
+    }
+
+    // Update Employee
+    public Employee updateEmployee(Long id, Employee updatedEmployee) {
+        Employee existing = getEmployeeById(id);
+
+        existing.setName(updatedEmployee.getName());
+        existing.setEmail(updatedEmployee.getEmail());
+        existing.setDepartment(updatedEmployee.getDepartment());
+
+        return repository.save(existing);
+    }
+
+    // Delete Employee
+    public void deleteEmployee(Long id) {
+        repository.deleteById(id);
+    }
+}

@@ -1,0 +1,26 @@
+
+# Node
+frontend/node_modules/
+frontend/build/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+
+# Eclipse
+.metadata/
+*.classpath
+*.project
+.settings/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Java
+target/
+
+# Env
+.env

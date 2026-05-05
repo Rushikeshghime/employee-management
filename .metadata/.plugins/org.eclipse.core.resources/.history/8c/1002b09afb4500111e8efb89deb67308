@@ -1,0 +1,123 @@
+
+
+
+
+import com.nt.entity.Employee;
+import com.nt.repository.*;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class Empcontroller{
+
+    private final EmployeeRepository repository;
+
+    public EmployeeService(EmployeeRepository repository) {
+        this.repository = repository;
+    }
+
+    // Create Employee
+    public Employee createEmployee(Employee employee) {
+        return repository.save(employee);
+    }
+
+    // Get All Employees
+    public List<Employee> getAllEmployees() {
+        return repository.findAll();
+    }
+
+    // Get Employee by ID
+    public Employee getEmployeeById(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Employee not found"));
+    }
+
+    // Update Employee
+    public Employee updateEmployee(Long id, Employee updatedEmployee) {
+        Employee existing = getEmployeeById(id);
+
+        existing.setName(updatedEmployee.getName());
+        existing.setEmail(updatedEmployee.getEmail());
+        existing.setDepartment(updatedEmployee.getDepartment());
+
+        return repository.save(existing);
+    }
+
+    // Delete Employee
+    public void deleteEmployee(Long id) {
+        repository.deleteById(id);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+package com.nt.contoller;
+
+
+
+
+
+import com.nt.entity.Employee;
+import com.nt.service;
+import com.nt.contoller.EmployeeService;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/employees")
+public class Empcontroller{
+
+    private final EmployeeService service;
+
+    public EmployeeController(EmployeeService service) {
+        this.service = service;
+    }
+
+    // CREATE
+    @PostMapping
+    public Employee createEmployee(@RequestBody Employee employee) {
+        return service.createEmployee(employee);
+    }
+
+    // READ ALL
+    @GetMapping
+    public List<Employee> getAllEmployees() {
+        return service.getAllEmployees();
+    }
+
+    // READ BY ID
+    @GetMapping("/{id}")
+    public Employee getEmployee(@PathVariable Long id) {
+        return service.getEmployeeById(id);
+    }
+
+    // UPDATE
+    @PutMapping("/{id}")
+    public Employee updateEmployee(@PathVariable Long id,
+                                   @RequestBody Employee employee) {
+        return service.updateEmployee(id, employee);
+    }
+
+    // DELETE
+    @DeleteMapping("/{id}")
+    public String deleteEmployee(@PathVariable Long id) {
+        service.deleteEmployee(id);
+        return "Employee deleted successfully";
+    }
+}
+
+
+
+
